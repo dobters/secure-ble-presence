@@ -1,0 +1,16 @@
+esphome:
+  name: presence-beacon
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+logger:
+
+external_components:
+  - source: ../../components
+
+secure_ble_beacon:
+  id: presence_beacon
+  psk: !secret ble_presence_psk

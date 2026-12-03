@@ -1,0 +1,38 @@
+esphome:
+  name: presence-multiple-beacons
+
+esp32:
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+
+esp32_ble_tracker:
+
+ble_client:
+  - id: beacon_a_client
+    mac_address: "AA:BB:CC:DD:EE:01"
+  - id: beacon_b_client
+    mac_address: "AA:BB:CC:DD:EE:02"
+
+external_components:
+  - source: ../../components
+
+secure_ble_receiver:
+  - id: beacon_a_receiver
+    ble_client_id: beacon_a_client
+    psk: !secret beacon_a_psk
+  - id: beacon_b_receiver
+    ble_client_id: beacon_b_client
+    psk: !secret beacon_b_psk
+
+binary_sensor:
+  - platform: secure_ble_receiver
+    receiver_id: beacon_a_receiver
+    type: authenticated
+    name: "Beacon A Authenticated"
+  - platform: secure_ble_receiver
+    receiver_id: beacon_b_receiver
+    type: authenticated
+    name: "Beacon B Authenticated"

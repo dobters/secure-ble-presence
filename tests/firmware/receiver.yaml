@@ -1,0 +1,49 @@
+esphome:
+  name: presence-receiver
+
+esp32:
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+logger:
+
+esp32_ble_tracker:
+
+ble_client:
+  - id: presence_ble_client
+    # Use the Bluetooth address shown by the beacon's ESPHome logs.
+    mac_address: "AA:BB:CC:DD:EE:FF"
+
+external_components:
+  - source: ../../components
+
+secure_ble_receiver:
+  id: presence_receiver
+  ble_client_id: presence_ble_client
+  psk: !secret ble_presence_psk
+
+binary_sensor:
+  - platform: secure_ble_receiver
+    receiver_id: presence_receiver
+    type: presence
+    name: "Beacon Presence"
+  - platform: secure_ble_receiver
+    receiver_id: presence_receiver
+    type: authenticated
+    name: "Beacon Authenticated"
+
+sensor:
+  - platform: secure_ble_receiver
+    receiver_id: presence_receiver
+    type: rssi
+    name: "Beacon RSSI"
+  - platform: secure_ble_receiver
+    receiver_id: presence_receiver
+    type: rssi_smoothed
+    name: "Beacon Smoothed RSSI"
+    alpha: 0.3
+  - platform: secure_ble_receiver
+    receiver_id: presence_receiver
+    type: distance
+    name: "Beacon Estimated Distance"
