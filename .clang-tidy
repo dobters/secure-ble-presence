@@ -1,0 +1,3 @@
+Checks: "-*,clang-analyzer-*,bugprone-use-after-move,bugprone-sizeof-expression,bugprone-suspicious-semicolon"
+WarningsAsErrors: "*"
+HeaderFilterRegex: '(^|/)(secure_ble_presence|secure_ble_beacon|secure_ble_receiver)/'

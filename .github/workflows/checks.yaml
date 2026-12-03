@@ -1,0 +1,58 @@
+name: Shared Checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, types, configuration and host tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.13.9"
+          python-version: "3.13"
+      - uses: extractions/setup-just@v4
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmbedtls-dev
+      - name: Install locked development environment
+        run: uv sync --locked
+      - name: Check the project
+        run: just check
+      - name: Analyze host C++
+        run: just tidy-host
+
+  firmware:
+    name: ${{ matrix.role }} firmware
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        role: [beacon, receiver]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.13.9"
+          python-version: "3.13"
+      - name: Install ESPHome
+        run: uv sync --locked
+      - name: Generate an ephemeral test key
+        run: |
+          printf 'ble_presence_psk: "%s"\n' "$(openssl rand -hex 32)" > tests/firmware/secrets.yaml
+      - name: Validate and compile the test firmware
+        env:
+          ROLE: ${{ matrix.role }}
+        run: |
+          uv run --locked esphome config "tests/firmware/$ROLE.yaml"
+          uv run --locked esphome compile "tests/firmware/$ROLE.yaml"
+      - name: Analyze firmware C++
+        env:
+          ROLE: ${{ matrix.role }}
+        run: |
+          uv run --locked python scripts/tidy_firmware.py "tests/firmware/.esphome/build/presence-$ROLE/build/compile_commands.json"

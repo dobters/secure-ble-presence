@@ -1,0 +1,15 @@
+# Local ESPHome configuration and generated firmware
+secrets.yaml
+secrets.yml
+.esphome/
+.pio/
+build/
+*.bin
+*.elf
+*.uf2
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
