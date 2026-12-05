@@ -1,6 +1,6 @@
 [project]
 name = "secure-ble-presence"
-version = "0.1.0"
+version = "0.2.0"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.13,<3.14"
@@ -8,12 +8,14 @@ dependencies = []
 
 [tool.uv]
 package = false
+# ESPHome 2026.11.2 and aioesphomeapi have conflicting cryptography pins on Intel macOS.
+environments = ["sys_platform != 'darwin' or platform_machine != 'x86_64'"]
 
 [dependency-groups]
 dev = [
     "clang-format>=20,<21",
     "clang-tidy>=20,<21",
-    "esphome==2026.7.4",
+    "esphome==2026.11.2",
     "pre-commit>=4.6,<5",
     "ruff>=0.17.6,<0.18",
     "ty>=0.0.108,<0.1",

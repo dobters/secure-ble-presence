@@ -6,6 +6,7 @@ import esphome.config_validation as cv
 
 DOMAIN = "secure_ble_presence"
 CONF_PSK = "psk"
+validate_esphome_version = cv.require_esphome_version(2026, 11, 2)
 secure_ble_presence_ns = cg.esphome_ns.namespace(DOMAIN)
 
 # ESPHome schemas determine the value types at runtime.

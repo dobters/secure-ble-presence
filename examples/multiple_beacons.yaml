@@ -17,7 +17,7 @@ ble_client:
     mac_address: "AA:BB:CC:DD:EE:02"
 
 external_components:
-  - source: github://dobters/secure-ble-presence@v0.1.0
+  - source: github://dobters/secure-ble-presence@v0.2.0
 
 secure_ble_receiver:
   - id: beacon_a_receiver
