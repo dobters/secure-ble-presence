@@ -46,6 +46,7 @@ void Beacon::setup() {
       [this](std::span<const uint8_t> data, uint16_t connection_id) { this->on_challenge_(data, connection_id); });
 
   this->server_->set_max_clients(1);
+  this->server_->set_advertising_required(true);
   this->server_->enqueue_start_service(service);
 }
 

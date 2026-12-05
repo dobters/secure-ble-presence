@@ -12,7 +12,13 @@ from esphome.components.ble_client import (
 )
 from esphome.const import CONF_ID
 
-from ..secure_ble_presence import COMMON_SCHEMA, YamlConfig, encode_key, secure_ble_presence_ns
+from ..secure_ble_presence import (
+    COMMON_SCHEMA,
+    YamlConfig,
+    encode_key,
+    secure_ble_presence_ns,
+    validate_esphome_version,
+)
 
 AUTO_LOAD = ["secure_ble_presence"]
 DEPENDENCIES = ["esp32", "ble_client", "esp32_ble_tracker"]
@@ -42,6 +48,7 @@ def validate_presence_timeout[Config: YamlConfig](config: Config) -> Config:
 
 
 CONFIG_SCHEMA = cv.All(
+    validate_esphome_version,
     COMMON_SCHEMA.extend(cv.COMPONENT_SCHEMA)
     .extend(BLE_CLIENT_SCHEMA)
     .extend(esp32_ble_tracker.ESP_BLE_DEVICE_SCHEMA)
